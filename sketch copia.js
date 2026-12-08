@@ -66,7 +66,7 @@ function createInterfaceButtons() {
     { label: 'Mediano', scale: 1, className: 'medium' },
     { label: 'Grande', scale: 2, className: 'large' }
   ].forEach(({ label, scale, className }) => {
-    const sizeButton = createButton('');
+    const sizeButton = createButton('●');
     sizeButton.addClass('size-option');
     sizeButton.addClass(className);
     sizeButton.attribute('aria-label', `Tamaño ${label.toLowerCase()}`);
