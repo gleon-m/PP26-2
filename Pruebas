@@ -1,0 +1,41 @@
+// Configurar el lienzo y comenzar la grabación
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  background(BACKGROUND_COLOR);
+  startRecording();
+}
+
+// Iniciar la grabación del lienzo
+function startRecording() {
+  const canvas = document.querySelector('canvas');
+  if (!canvas.captureStream || typeof MediaRecorder === 'undefined') return;
+
+  const stream = canvas.captureStream(30);
+  const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+    ? 'video/webm;codecs=vp9'
+    : 'video/webm';
+
+  try {
+    recorder = new MediaRecorder(stream, { mimeType });
+  } catch (error) {
+    recorder = new MediaRecorder(stream);
+  }
+
+  recordingChunks = [];
+  recorder.addEventListener('dataavailable', (event) => {
+    if (event.data.size > 0) recordingChunks.push(event.data);
+  });
+  recorder.addEventListener('stop', () => {
+    if (recordingChunks.length > 0) {
+      const video = new Blob(recordingChunks, { type: recorder.mimeType || 'video/webm' });
+      const url = URL.createObjectURL(video);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `atomo-${Date.now()}.webm`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    startRecording();
+  }, { once: true });
+  recorder.start();
+}
