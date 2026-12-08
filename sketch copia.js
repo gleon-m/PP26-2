@@ -2,6 +2,7 @@
 // Declarar variables globales
 let svg;
 const SHAPE_SIZE = 145;
+let svgSizeScale = 1;
 const COLOR_VARIANTS = [
   { background: '#00f3ff', image: 'assets/Atomo 3.svg' },
   { background: '#ff4dff', image: 'assets/Atomo 2.svg' },
@@ -56,6 +57,26 @@ function createInterfaceButtons() {
     svg = atomImages[variantIndex];
   });
 
+  const sizeControls = createDiv();
+  sizeControls.id('size-controls');
+  sizeControls.parent(controls);
+
+  [
+    { label: 'Pequeño', scale: 0.5, className: 'small' },
+    { label: 'Mediano', scale: 1, className: 'medium' },
+    { label: 'Grande', scale: 2, className: 'large' }
+  ].forEach(({ label, scale, className }) => {
+    const sizeButton = createButton('');
+    sizeButton.addClass('size-option');
+    sizeButton.addClass(className);
+    sizeButton.attribute('aria-label', `Tamaño ${label.toLowerCase()}`);
+    sizeButton.attribute('title', `Tamaño ${label.toLowerCase()}`);
+    sizeButton.parent(sizeControls);
+    sizeButton.mousePressed(() => {
+      svgSizeScale = scale;
+    });
+  });
+
   const downloadButton = createButton('Descargar');
   downloadButton.parent(controls);
   downloadButton.mousePressed(() => {
@@ -96,7 +117,8 @@ function draw() {
   for (const drawing of drawings) {
     const wiggleX = (noise(drawing.seedX, t) - 0.4) * 1.2 * WIGGLE_AMOUNT;
     const wiggleY = (noise(drawing.seedY, t) - 0.6) * 1.5 * WIGGLE_AMOUNT;
-    image(svg, drawing.x + wiggleX, drawing.y + wiggleY, SHAPE_SIZE / 2, SHAPE_SIZE / 2);
+    const drawingSize = (SHAPE_SIZE / 2) * svgSizeScale;
+    image(svg, drawing.x + wiggleX, drawing.y + wiggleY, drawingSize, drawingSize);
   }
 }
 
