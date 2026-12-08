@@ -1,11 +1,17 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PP26-2 Imprime tu afiche</title>
   <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
     @font-face {
       font-family: 'Delight';
       src: url('assets/Delight-Medium%20copia.otf') format('opentype');
@@ -39,22 +45,80 @@
       bottom: 24px;
       transform: translateX(-50%);
       display: flex;
-      gap: 12px;
+      align-items: center;
+      gap: 13.5px;
     }
 
     #controls button {
-      padding: 12px 20px;
-      border: 1px solid #000;
+      height: 52.5px;
+      padding: 0 22.5px;
+      border: 1.5px solid #000;
       border-radius: 999px;
       background: #fff;
       color: #000;
-      font: 500 16px 'Delight', sans-serif;
+      font: 500 17.25px 'Delight', sans-serif;
       cursor: pointer;
     }
 
     #controls button:hover {
       background: #000;
       color: #fff;
+    }
+
+    #size-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      width: 157.5px;
+      height: 52.5px;
+      padding: 0 11.25px;
+      border: 1.5px solid #000;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    #controls #size-controls .size-option {
+      display: grid;
+      place-items: center;
+      flex: 0 0 33px;
+      width: 33px;
+      height: 40.5px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #000;
+      font-family: Arial, sans-serif;
+      line-height: 1;
+    }
+
+    #controls #size-controls .small {
+      font-size: 8.25px;
+    }
+
+    #controls #size-controls .medium {
+      font-size: 13.5px;
+    }
+
+    #controls #size-controls .large {
+      font-size: 21px;
+    }
+
+    #controls #size-controls .size-option:hover {
+      background: #eee;
+      color: #000;
+    }
+
+    #controls button:focus-visible {
+      outline: 3px solid #0878ed;
+      outline-offset: 1.5px;
+    }
+
+    @media (max-width: 760px) {
+      #controls {
+        gap: 8px;
+        transform: translateX(-50%) scale(0.72);
+        transform-origin: bottom center;
+      }
     }
 
   </style>
